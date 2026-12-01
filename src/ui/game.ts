@@ -246,7 +246,7 @@ export function startGame(mode: Mode, title: string, list: Challenge[]): void {
       h('p', {}, h('a', { class: 'btn primary', href: '#resumen' }, 'Resumen final')),
       codeBlock(),
       h('details', { class: 'card' },
-        h('summary', {}, 'Opciones (para el profe)'),
+        h('summary', {}, 'Opciones'),
         h('p', { class: 'muted' }, 'Borra el progreso de este navegador para que juegue otro equipo.'),
         h('button', { class: 'danger', onclick: async () => {
           if (!(await confirmDialog('¿Borrar todo el progreso de este equipo en este navegador? No se puede deshacer.', 'Borrar'))) return;
