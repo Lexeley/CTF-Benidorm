@@ -70,7 +70,7 @@ Campos: `id` (clave en `answers.json`), `title`, `category` (etiqueta tipo CTF),
 
 Para cambiar una respuesta: edita el reto, actualiza `solutions/answers.local.json` (y `params` si afecta a un asset), y ejecuta `npm run gen` (o `npm run answers`) y luego `npm run check`. Para añadir un reto: crea el fichero, añádelo al `index.ts` del modo y añade su `id` a `answers.local.json`.
 
-Otros ajustes: duración del juego y coste de las pistas en `src/core/state.ts` (`GAME_SECONDS`, `HINT_COST`). Los retos del móvil se abren en la fecha `MOVIL_DESDE` (mismo fichero, reloj del dispositivo); para probarlos antes, abre `/movil/?probar` (queda abierto en ese navegador hasta borrar sus datos).
+Otros ajustes: duración del juego y coste de las pistas en `src/core/state.ts` (`GAME_SECONDS`, `HINT_COST`).
 
 ## Marcador y su limitación
 

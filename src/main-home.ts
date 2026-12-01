@@ -1,7 +1,6 @@
 import './styles.css';
 import { h } from './ui/dom';
 import { logo } from './ui/logo';
-import { fechaMovil, movilAbierto } from './core/state';
 
 const app = document.getElementById('app')!;
 app.append(
@@ -16,8 +15,7 @@ app.append(
       h('p', { class: 'muted' }, 'Contraseñas, phishing, metadatos, cifrado y tráfico de red. 7 retos.')),
     h('a', { class: 'card mode-card', href: 'movil/' },
             h('h2', {}, 'El móvil de Laura'),
-      h('p', { class: 'muted' }, 'Permisos, apps falsas, SMS, wifi trampa, ubicación y rastreadores. 7 retos.'),
-      !movilAbierto() && h('p', {}, h('span', { class: 'badge' }, `Se abre el ${fechaMovil()}`)))),
+      h('p', { class: 'muted' }, 'Permisos, apps falsas, SMS, wifi trampa, ubicación y rastreadores. 7 retos.'))),
   h('h2', {}, 'Cómo se juega'),
   h('ul', {},
     h('li', {}, 'Equipos de 3-4. Poned un nombre y pulsad «Empezar»: tenéis 35 minutos.'),
