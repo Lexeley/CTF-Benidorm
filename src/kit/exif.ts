@@ -1,25 +1,6 @@
 import { h } from '../ui/dom';
 import { toDms } from './codec';
 
-// Lugares públicos conocidos (coordenadas aproximadas) para orientarse sin internet.
-const PLACES: [string, number, number][] = [
-  ['Templo de Debod (Madrid)', 40.4240, -3.7178], ['Palacio Real (Madrid)', 40.4180, -3.7143],
-  ['Plaza de España (Madrid)', 40.4233, -3.7122], ['Puerta del Sol (Madrid)', 40.4169, -3.7035],
-  ['Plaza Mayor (Madrid)', 40.4155, -3.7074], ['Fuente de Cibeles (Madrid)', 40.4193, -3.6931],
-  ['Puerta de Alcalá (Madrid)', 40.4200, -3.6887], ['Museo del Prado (Madrid)', 40.4138, -3.6921],
-  ['Palacio de Cristal, Retiro (Madrid)', 40.4137, -3.6820], ['Estación de Atocha (Madrid)', 40.4066, -3.6892],
-  ['Sagrada Família (Barcelona)', 41.4036, 2.1744], ['Alhambra (Granada)', 37.1761, -3.5881],
-  ['Mezquita-Catedral (Córdoba)', 37.8789, -4.7794], ['Acueducto (Segovia)', 40.9481, -4.1184],
-  ['Catedral de Santiago de Compostela', 42.8806, -8.5446], ['Torre de Hércules (A Coruña)', 43.3859, -8.4065],
-  ['Ciudad de las Artes y las Ciencias (Valencia)', 39.4546, -0.3505], ['Balcón del Mediterráneo (Benidorm)', 38.5346, -0.1310],
-  ['Torre de les Caletes (Benidorm)', 38.5249, -0.0963], ['Mirador de la Creu (Benidorm)', 38.5317, -0.0959],
-  ['Cala del Tío Ximo (Benidorm)', 38.5282, -0.1039], ['Far de l\'Albir (l\'Alfàs del Pi)', 38.5633, -0.0497],
-  ['Giralda (Sevilla)', 37.3862, -5.9926], ['Rosaleda del Parque del Oeste (Madrid)', 40.4288, -3.7205],
-  ['Jardines de Sabatini (Madrid)', 40.4207, -3.7145], ['Teleférico, estación Rosales (Madrid)', 40.4262, -3.7186],
-  ['Cuartel del Conde Duque (Madrid)', 40.4274, -3.7105], ['Ermita de San Antonio de la Florida (Madrid)', 40.4255, -3.7262],
-  ['Catedral de la Almudena (Madrid)', 40.4157, -3.7144], ['Plaza de Callao (Madrid)', 40.4199, -3.7058], ['Basílica del Pilar (Zaragoza)', 41.6567, -0.8786],
-];
-
 // Contorno muy simplificado de la península (lon, lat).
 const IBERIA: [number, number][] = [[-8.9, 43.3], [-7.7, 43.75], [-5.8, 43.6], [-4, 43.45], [-1.8, 43.4], [0, 42.7], [1.5, 42.5],
   [3.2, 42.4], [3.2, 41.9], [2.2, 41.4], [0.9, 41], [0.2, 40.2], [-0.3, 39.4], [0.2, 38.8], [-0.5, 38.3], [-0.8, 37.6], [-1.6, 37.3],
@@ -68,13 +49,9 @@ async function showExif(out: HTMLElement, data: ArrayBuffer | Blob, name: string
   if (typeof lat === 'number' && typeof lon === 'number') {
     nodes.push(
       h('h3', {}, 'GPS'),
-      h('p', { class: 'mono' }, `${lat.toFixed(5)}, ${lon.toFixed(5)}`, h('br'), `${toDms(lat, 'N', 'S')}  ${toDms(lon, 'E', 'O')}`),
+      h('p', { class: 'mono' }, `${lat.toFixed(5)}, ${lon.toFixed(5)}`, h('br'), `${toDms(lat, 'N', 'S')}  ${toDms(lon, 'E', 'W')}`),
       miniMap(lat, lon),
-      h('details', {}, h('summary', {}, 'Coordenadas de lugares conocidos (para comparar)'),
-        h('div', { class: 'table-wrap' }, h('table', {},
-          h('thead', {}, h('tr', {}, h('th', { scope: 'col' }, 'Lugar'), h('th', { scope: 'col' }, 'Latitud'), h('th', { scope: 'col' }, 'Longitud'))),
-          h('tbody', {}, ...[...PLACES].sort((x, y) => x[0].localeCompare(y[0])).map(([n, la, lo]) =>
-            h('tr', {}, h('td', {}, n), h('td', {}, la.toFixed(4)), h('td', {}, lo.toFixed(4)))))))));
+      h('p', {}, h('a', { href: `https://www.google.com/maps?q=${lat},${lon}`, target: '_blank', rel: 'noopener' }, 'Ver en Google Maps')));
   } else nodes.push(h('p', {}, 'Esta foto no tiene coordenadas GPS.'));
   nodes.push(h('details', {}, h('summary', {}, `Resto de etiquetas (${rest.length})`),
     h('dl', { class: 'kv' }, ...rest.flatMap((k) => [h('dt', {}, k), h('dd', {}, fmt(tags![k]).slice(0, 120))]))));

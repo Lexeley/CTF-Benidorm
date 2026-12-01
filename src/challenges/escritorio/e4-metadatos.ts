@@ -35,7 +35,7 @@ export const e4: Challenge = {
   },
   hints: [
     'Una foto enviada como documento conserva sus datos EXIF: modelo, fecha y a veces GPS. Ábrela en el visor EXIF del kit.',
-    'Compara las coordenadas con la tabla de lugares del visor, con 4 decimales: hay varios sitios a pocos cientos de metros. La hora sale en «Fecha de la foto» (y en el nombre del archivo).',
+    'Busca las coordenadas en Google Maps (botón «Ver en Google Maps» del visor) y haz zoom: el nombre que sale arriba (Benidorm, Playa de Levante) es solo la zona; el punto está en el monte, en Serra Gelada, junto a una torre vigía. La hora sale en «Fecha de la foto» (y en el nombre del archivo).',
   ],
   answerHelp: 'Lugar y hora HH:MM (ej.: Puerta del Sol 17:05).',
   lesson: 'Una foto enviada como documento (o por correo) puede revelar dónde estabas al metro. Las redes suelen borrar el EXIF al publicar, pero los documentos no. Y los nombres de archivo de muchas cámaras ya llevan fecha y hora.',

@@ -25,32 +25,24 @@ function dns(name) {
   add({ src: ME, dst: DNS, proto: 'DNS', len: 70 + name.length, sport: port, dport: 53, info: `Standard query 0x${id} A ${name}`, payload: `Consulta: ¿qué IP tiene ${name}?` });
   add({ src: DNS, dst: ME, proto: 'DNS', len: 86 + name.length, sport: 53, dport: port++, info: `Standard query response 0x${id} A ${name} A ${ipOf[name]}`, payload: `Respuesta: ${name} → ${ipOf[name]}` });
 }
-function handshake(ip, dport, sport) {
-  add({ src: ME, dst: ip, proto: 'TCP', len: 66, sport, dport, info: `${sport} → ${dport} [SYN] Seq=0 Win=64240` });
-  add({ src: ip, dst: ME, proto: 'TCP', len: 66, sport: dport, dport: sport, info: `${dport} → ${sport} [SYN, ACK] Seq=0 Ack=1` });
-  add({ src: ME, dst: ip, proto: 'TCP', len: 54, sport, dport, info: `${sport} → ${dport} [ACK] Seq=1 Ack=1` });
-}
 function tlsSession(name, n) {
   const ip = ipOf[name], sport = port++;
-  handshake(ip, 443, sport);
   add({ src: ME, dst: ip, proto: 'TLSv1.3', len: 571, sport, dport: 443, info: `Client Hello (SNI=${name})`, enc: true, payload: hex(48) });
   add({ src: ip, dst: ME, proto: 'TLSv1.3', len: 1514, sport: 443, dport: sport, info: 'Server Hello, Change Cipher Spec, Application Data', enc: true, payload: hex(48) });
   for (let i = 0; i < n; i++) {
     const out = rnd() < 0.4;
     add({ src: out ? ME : ip, dst: out ? ip : ME, proto: 'TLSv1.3', len: 90 + Math.floor(rnd() * 1400), sport: out ? sport : 443, dport: out ? 443 : sport, info: 'Application Data', enc: true, payload: hex(48) });
-    if (rnd() < 0.3) add({ src: out ? ip : ME, dst: out ? ME : ip, proto: 'TCP', len: 54, sport: out ? 443 : sport, dport: out ? sport : 443, info: `[ACK] Win=${500 + Math.floor(rnd() * 3000)}` });
   }
 }
 function http(name, lines, body, respInfo) {
   const ip = ipOf[name], sport = port++;
-  handshake(ip, 80, sport);
   const payload = [...lines, `Host: ${name}`, 'User-Agent: Mozilla/5.0 (Windows NT 10.0; Win64; x64)', ...(body ? ['Content-Type: application/x-www-form-urlencoded', `Content-Length: ${body.length}`] : []), '', body ?? ''].join('\r\n');
   add({ src: ME, dst: ip, proto: 'HTTP', len: 54 + payload.length, sport, dport: 80, info: lines[0], payload });
   add({ src: ip, dst: ME, proto: 'HTTP', len: 240, sport: 80, dport: sport, info: respInfo, payload: `${respInfo}\r\nServer: nginx\r\nContent-Type: text/html; charset=utf-8\r\n\r\n<html>…</html>` });
 }
 
-const noise = () => { const s = pick(sites.slice(0, 7))[0]; if (rnd() < 0.5) dns(s); tlsSession(s, 2 + Math.floor(rnd() * 5)); };
-for (let i = 0; i < 9; i++) noise();
+const noise = () => { const s = pick(sites.slice(0, 7))[0]; if (rnd() < 0.5) dns(s); tlsSession(s, 1 + Math.floor(rnd() * 3)); };
+for (let i = 0; i < 5; i++) noise();
 dns(e6.host);
 http(e6.host, ['GET /socios/ HTTP/1.1'], null, 'HTTP/1.1 200 OK (text/html)');
 for (let i = 0; i < 3; i++) noise();
@@ -61,7 +53,7 @@ const basic = (pw) => `Authorization: Basic ${Buffer.from(`${e6.user}:${pw}`).to
 http(e6.host, ['GET /socios/panel HTTP/1.1', basic(e6.wrongPassword)], null, 'HTTP/1.1 401 Unauthorized');
 for (let i = 0; i < 2; i++) noise();
 http(e6.host, ['GET /socios/panel HTTP/1.1', basic(e6.password)], null, 'HTTP/1.1 200 OK (text/html)');
-for (let i = 0; i < 10; i++) noise();
+for (let i = 0; i < 5; i++) noise();
 
 writeFileSync(`${root}src/generated/packets.json`, JSON.stringify({ name: 'wifi-cafeteria.pcap', packets: pk }) + '\n');
 console.log(`packets.json: ${pk.length} paquetes`);

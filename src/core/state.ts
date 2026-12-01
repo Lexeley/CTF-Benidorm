@@ -1,6 +1,7 @@
 import { POINTS, type Challenge, type Mode } from './types';
 
 export const GAME_SECONDS = 35 * 60;
+export const TEAM_TTL_MS = 3 * 60 * 60 * 1000;
 export const HINT_COST = 0.25; // cada pista resta el 25% del valor del reto
 
 export interface GameState {
@@ -18,7 +19,12 @@ const empty = (): GameState => ({ v: 1, team: '', startedAt: null, hints: {}, so
 export function loadState(mode: Mode): GameState {
   try {
     const raw = localStorage.getItem(key(mode));
-    if (raw) { const s = JSON.parse(raw); if (s?.v === 1) return { ...empty(), ...s }; }
+    if (raw) {
+      const s = JSON.parse(raw);
+      // La partida (equipo incluido) caduca a las 3 h de empezar: así el siguiente grupo empieza de cero.
+      if (s?.startedAt && Date.now() - s.startedAt > TEAM_TTL_MS) { clearState(mode); return empty(); }
+      if (s?.v === 1) return { ...empty(), ...s };
+    }
   } catch { /* modo privado o storage bloqueado: seguimos en memoria */ }
   return empty();
 }
