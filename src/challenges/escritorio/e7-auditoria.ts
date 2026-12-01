@@ -5,7 +5,7 @@ import { win } from '../../ui/sim';
 
 // Pantallas de Configuración de Windows, sin iconos de aviso: hay que leer y pensar.
 const panel = (title: string, rows: [string, string][]) => win(title, 'light',
-  h('dl', { class: 'kv' }, ...rows.flatMap(([k, v]) => [h('dt', {}, k), h('dd', {}, v)])));
+  h('dl', { class: 'settings' }, ...rows.flatMap(([k, v]) => [h('dt', {}, k), h('dd', {}, v)])));
 
 export const e7: Challenge = {
   id: 'e7',
