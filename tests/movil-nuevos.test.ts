@@ -15,15 +15,14 @@ test('m8: grep y tuberías encuentran el reset por SMS', () => {
   expect(sh('wc -l nada.txt')).toMatch(/No existe/);
 });
 
-test('m9: la app espía y su conexión en /proc/net/tcp', () => {
+test('m9: la app espía y su conexión en netstat', () => {
   expect(shell('pm list packages -3')).toMatch('com.android.systemsync.service');
   expect(shell('dumpsys package com.android.systemsync.service')).toMatch('userId=10247');
-  expect(shell('cat /proc/net/tcp')).toMatch('397100CB:20FB 01 00000000:00000000 00:00000000 00000000 10247');
+  expect(shell('netstat')).toMatch(/203\.0\.113\.57:8443\s+ESTABLISHED\s+10247/);
 });
 
 test('m9: ayudas para no perderse', () => {
   expect(shell('ls')).toMatch('proc');
-  expect(shell('ls /proc')).toMatch('net');
   expect(shell('ls package:com.android.systemsync.service')).toMatch('dumpsys package');
   expect(shell('dumpsys package package:com.android.systemsync.service')).toMatch('userId=10247');
   expect(shell('sudo ls')).toMatch('rooteado');

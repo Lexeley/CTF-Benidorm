@@ -13,15 +13,15 @@ const PKGS: Pkg[] = [
 ];
 const SYSTEM = ['android', 'com.android.settings', 'com.android.phone', 'com.android.systemui', 'com.google.android.gms', 'com.android.vending', 'com.google.android.inputmethod.latin', 'com.samsung.android.messaging'];
 
-// /proc/net/tcp: IP en hex little-endian, puerto en hex. Local 192.168.0.10 = 0A00A8C0.
-const TCP = [
-  '  sl  local_address rem_address   st tx_queue rx_queue tr tm->when retrnsmt   uid  timeout inode',
-  '   0: 0A00A8C0:A1F2 176433C6:01BB 01 00000000:00000000 00:00000000 00000000 10180        0 88213',
-  '   1: 0A00A8C0:B804 120200C0:146C 01 00000000:00000000 00:00000000 00000000 10094        0 73102',
-  '   2: 0A00A8C0:9E3A 8C0200C0:247B 01 00000000:00000000 00:00000000 00000000 10201        0 91544',
-  '   3: 0A00A8C0:C512 397100CB:20FB 01 00000000:00000000 00:00000000 00000000 10247        0 95021',
-  '   4: 0A00A8C0:8D20 4D6433C6:01BB 06 00000000:00000000 03:00001A2B 00000000 10192        0 0',
-  '   5: 0100007F:13AD 00000000:0000 0A 00000000:00000000 00:00000000 00000000 10247        0 95018',
+// Conexiones de red (netstat -tne): con el uid de la app que las abrió.
+const NETSTAT = [
+  'Proto  Local                 Remoto               Estado       Uid',
+  'tcp    192.168.0.10:41458    198.51.100.23:443    ESTABLISHED  10180',
+  'tcp    192.168.0.10:47108    192.0.2.18:5228      ESTABLISHED  10094',
+  'tcp    192.168.0.10:40506    192.0.2.140:9339     ESTABLISHED  10201',
+  'tcp    192.168.0.10:50450    203.0.113.57:8443    ESTABLISHED  10247',
+  'tcp    192.168.0.10:36128    198.51.100.77:443    TIME_WAIT    10192',
+  'tcp    127.0.0.1:5037        0.0.0.0:*            LISTEN       10247',
 ];
 
 function dumpsys(name: string): string {
@@ -45,11 +45,10 @@ export function shell(input: string): string {
   dumpsys package <paquete>
   dumpsys device_policy          (apps con permisos de administrador)
   dumpsys accessibility
+  netstat                        conexiones de red abiertas (y el uid de la app de cada una)
   ls <carpeta>                   (ej.: ls /)
   cat <fichero>
-  clear
-
-Android es Linux: lo que pasa en el sistema (procesos, red…) se puede leer como ficheros dentro de /proc.`;
+  clear`;
   if (c === 'clear') return '\f';
   if (c.startsWith('sudo') || c === 'su') return 'su: permiso denegado (el móvil no está rooteado; no hace falta para este reto).';
   const s = c.replace(/package:/g, ''); // por si copian la línea de pm list packages
@@ -58,10 +57,7 @@ Android es Linux: lo que pasa en el sistema (procesos, red…) se puede leer com
   if (s.startsWith('dumpsys package ')) return dumpsys(s.slice(16));
   if (s === 'dumpsys device_policy') return 'Device Policy Manager:\n  Enabled Device Admins (User 0):\n    com.android.systemsync.service/.r.AdminReceiver:\n      uid=10247\n      policies: force-lock wipe-data disable-camera';
   if (s === 'dumpsys accessibility') return 'ACCESSIBILITY MANAGER:\n  Enabled services: {com.x8bit.bitwarden/com.x8bit.bitwarden.Accessibility.AccessibilityService}';
-  if (s === 'ls /proc/net') return 'arp  dev  route  tcp  tcp6  udp  udp6  unix';
-  if (s === 'cat /proc/net/tcp') return TCP.join('\n');
-  if (s === 'cat /proc/net/tcp6') return TCP[0];
-  if (s === 'cat /proc/net/udp' || s === 'cat /proc/net/udp6') return '  sl  local_address rem_address   st tx_queue rx_queue tr tm->when retrnsmt   uid  timeout inode';
+  if (/^netstat( -[a-z]+)?$/.test(s)) return NETSTAT.join('\n');
   if (s === 'ls' || s === 'ls /') return 'acct  data  proc  sdcard  system  vendor';
   if (s === 'ls /proc') return '1  412  1288  cpuinfo  meminfo  net  self  uptime  version';
   if (s.startsWith('ls ')) return /^ls [a-z]+\.[a-z.]+$/.test(s)
@@ -84,8 +80,8 @@ export const m9: Challenge = {
     el.append(terminal('a54x:/ $', shell));
   },
   hints: [
-    'Lista solo las apps instaladas por el usuario. ¿Cuál se hace pasar por una app del sistema? Mira quién la instaló (installerPackageName) y su userId; la de la linterna es un cebo.',
-    'Las conexiones abiertas están en /proc/net/tcp, con el uid de cada app. La IP va en hexadecimal y al revés (little-endian): 0A00A8C0 → 0A.00.A8.C0 → al revés C0.A8.00.0A → 192.168.0.10. El puerto va en hexadecimal normal. Busca la conexión establecida (st 01) de ese uid.',
+    'Lista solo las apps instaladas por el usuario y busca la que se hace pasar por una app del sistema y no viene de la tienda (installerPackageName). Apunta su userId. La de la linterna es un cebo.',
+    'En netstat, busca la conexión ESTABLISHED cuyo Uid es el userId de la app espía. La dirección remota es la respuesta (la LISTEN de 127.0.0.1 es local, no sale del móvil).',
   ],
   answerHelp: 'IP:puerto (ej.: 192.0.2.1:443).',
   lesson: 'El stalkerware se disfraza con nombres de sistema, se instala fuera de la tienda y se hace administrador del dispositivo para que no lo puedas desinstalar. Se detecta igual que lo has hecho: apps de usuario con nombre de sistema, instaladas sin tienda, con permisos de SMS, micrófono y ubicación, y conexiones a servidores raros. Si te pasa, antes de borrarla pide ayuda (quien la instaló se dará cuenta) y guarda las pruebas para denunciar.',
