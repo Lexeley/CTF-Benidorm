@@ -37,24 +37,22 @@ function dumpsys(name: string): string {
 ${p.perms.map((x) => `    android.permission.${x}`).join('\n')}`;
 }
 
-export function adb(input: string): string {
-  const c = input.trim().replace(/\s+/g, ' ');
+export function shell(input: string): string {
+  // Se acepta también con «adb shell» delante, por costumbre.
+  const c = input.trim().replace(/\s+/g, ' ').replace(/^adb shell /, '');
   if (c === 'help') return `Comandos:
-  adb devices
-  adb shell pm list packages [-3]          (-3: solo las instaladas por el usuario)
-  adb shell dumpsys package <paquete>
-  adb shell dumpsys device_policy          (apps con permisos de administrador)
-  adb shell dumpsys accessibility
-  adb shell ls <carpeta>                   (ej.: adb shell ls /)
-  adb shell cat <fichero>
+  pm list packages [-3]          (-3: solo las instaladas por el usuario)
+  dumpsys package <paquete>
+  dumpsys device_policy          (apps con permisos de administrador)
+  dumpsys accessibility
+  ls <carpeta>                   (ej.: ls /)
+  cat <fichero>
   clear
 
 Android es Linux: lo que pasa en el sistema (procesos, red…) se puede leer como ficheros dentro de /proc.`;
   if (c === 'clear') return '\f';
-  if (c === 'adb devices') return 'List of devices attached\nR58W21ABCDE\tdevice';
-  if (c.startsWith('sudo')) return 'No hace falta sudo: escribe directamente adb shell <comando>.';
-  if (!c.startsWith('adb shell ')) return c.startsWith('adb') ? 'Uso: adb shell <comando> (escribe help)' : `${c.split(' ')[0]}: orden no encontrada (escribe help)`;
-  const s = c.slice(10).replace(/package:/g, ''); // por si copian la línea de pm list packages
+  if (c.startsWith('sudo') || c === 'su') return 'su: permiso denegado (el móvil no está rooteado; no hace falta para este reto).';
+  const s = c.replace(/package:/g, ''); // por si copian la línea de pm list packages
   if (s === 'pm list packages -3') return PKGS.map((p) => `package:${p.name}`).join('\n');
   if (s === 'pm list packages') return [...SYSTEM, ...PKGS.map((p) => p.name)].sort().map((n) => `package:${n}`).join('\n');
   if (s.startsWith('dumpsys package ')) return dumpsys(s.slice(16));
@@ -67,10 +65,10 @@ Android es Linux: lo que pasa en el sistema (procesos, red…) se puede leer com
   if (s === 'ls' || s === 'ls /') return 'acct  data  proc  sdcard  system  vendor';
   if (s === 'ls /proc') return '1  412  1288  cpuinfo  meminfo  net  self  uptime  version';
   if (s.startsWith('ls ')) return /^ls [a-z]+\.[a-z.]+$/.test(s)
-    ? `ls: ${s.slice(3)}: No such file or directory (para ver una app usa adb shell dumpsys package <paquete>)`
+    ? `ls: ${s.slice(3)}: No such file or directory (para ver una app usa dumpsys package <paquete>)`
     : `ls: ${s.slice(3)}: Permission denied`;
   if (s.startsWith('cat ')) return `cat: ${s.slice(4)}: Permission denied`;
-  return `/system/bin/sh: ${s.split(' ')[0]}: inaccessible or not found`;
+  return `/system/bin/sh: ${s.split(' ')[0]}: inaccessible or not found (escribe help)`;
 }
 
 export const m9: Challenge = {
@@ -80,10 +78,10 @@ export const m9: Challenge = {
   category: 'Forense',
   story: [
     'El móvil de Laura va lento, se calienta y la batería le dura la mitad. Alguien de su entorno le ha comentado cosas que solo podría saber leyendo sus mensajes. Sospecha que le han instalado una app espía (stalkerware).',
-    'Con su permiso, conectas su móvil por USB a tu portátil con la depuración activada (terminal simulada). Encuentra la app espía y averigua a qué IP y puerto está enviando los datos.',
+    'Con su permiso, abres una terminal en su móvil (simulada). Encuentra la app espía y averigua a qué IP y puerto está enviando los datos.',
   ],
   render(el) {
-    el.append(terminal('tú@portátil:~$', adb));
+    el.append(terminal('a54x:/ $', shell));
   },
   hints: [
     'Lista solo las apps instaladas por el usuario. ¿Cuál se hace pasar por una app del sistema? Mira quién la instaló (installerPackageName) y su userId; la de la linterna es un cebo.',

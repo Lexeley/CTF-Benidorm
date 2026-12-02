@@ -1,7 +1,7 @@
 import { expect, test } from 'vitest';
 import { shownDistance } from '../src/challenges/movil/m6-ubicacion';
 import { sh } from '../src/challenges/movil/m8-sim';
-import { adb } from '../src/challenges/movil/m9-adb';
+import { shell } from '../src/challenges/movil/m9-espia';
 
 test('m6: distancia redondeada y «a menos de 1 km» de cerca', () => {
   expect(shownDistance(0, 0)).toBe('a 2,4 km');
@@ -16,15 +16,15 @@ test('m8: grep y tuberías encuentran el reset por SMS', () => {
 });
 
 test('m9: la app espía y su conexión en /proc/net/tcp', () => {
-  expect(adb('adb shell pm list packages -3')).toMatch('com.android.systemsync.service');
-  expect(adb('adb shell dumpsys package com.android.systemsync.service')).toMatch('userId=10247');
-  expect(adb('adb   shell cat /proc/net/tcp')).toMatch('397100CB:20FB 01 00000000:00000000 00:00000000 00000000 10247');
+  expect(shell('pm list packages -3')).toMatch('com.android.systemsync.service');
+  expect(shell('dumpsys package com.android.systemsync.service')).toMatch('userId=10247');
+  expect(shell('cat /proc/net/tcp')).toMatch('397100CB:20FB 01 00000000:00000000 00:00000000 00000000 10247');
 });
 
 test('m9: ayudas para no perderse', () => {
-  expect(adb('adb shell ls')).toMatch('proc');
-  expect(adb('adb shell ls /proc')).toMatch('net');
-  expect(adb('adb shell ls package:com.android.systemsync.service')).toMatch('dumpsys package');
-  expect(adb('adb shell dumpsys package package:com.android.systemsync.service')).toMatch('userId=10247');
-  expect(adb('sudo adb shell ls')).toMatch('No hace falta sudo');
+  expect(shell('ls')).toMatch('proc');
+  expect(shell('ls /proc')).toMatch('net');
+  expect(shell('ls package:com.android.systemsync.service')).toMatch('dumpsys package');
+  expect(shell('dumpsys package package:com.android.systemsync.service')).toMatch('userId=10247');
+  expect(shell('sudo ls')).toMatch('rooteado');
 });
