@@ -91,12 +91,12 @@ export const m4: Challenge = {
       h('div', { class: 'card' },
         h('b', {}, 'Tablón del instituto'),
         h('p', {}, `Wifi del alumnado: ${ALU} (WPA2-Enterprise, PEAP, entra con tu usuario del aula virtual). Hay varias antenas por el edificio. Antes de aceptar el certificado del servidor, comprueba que su huella SHA-256 es:`),
-        h('p', { class: 'mono', style: 'word-break:break-all;font-size:.85rem' }, GOOD.toUpperCase().match(/../g)!.join(':'))),
+        h('p', { class: 'mono', style: 'word-break:break-all;font-size:.85rem' }, GOOD.toUpperCase())),
       terminal('laura@kali:~$', (line) => run(line, st)));
   },
   hints: [
     'Empieza por iwconfig. Para escanear, la tarjeta tiene que estar en modo monitor; después prueba a conectarte a cada antena de la wifi del alumnado y mira su certificado.',
-    'Los nombres del certificado se pueden copiar; la huella (hash) no. Compárala ENTERA con la del tablón: el log la da en minúsculas y sin dos puntos, y la falsa empieza y acaba igual que la buena.',
+    'Los nombres del certificado se pueden copiar; la huella (hash) no. Compárala ENTERA con la del tablón: el log la da en minúsculas, y la falsa empieza y acaba igual que la buena.',
   ],
   answerHelp: 'El BSSID, con o sin los dos puntos.',
   lesson: 'Un evil twin bien montado copia el nombre, el cifrado, el fabricante (las 3 primeras parejas del BSSID) y hasta los nombres del certificado, y además se pone cerca para tener la mejor señal. Lo único que no puede copiar es la huella del certificado, porque no tiene su clave privada. Por eso hay que configurar el certificado (o su huella) y comprobarlo entero, no solo el principio y el final.',
