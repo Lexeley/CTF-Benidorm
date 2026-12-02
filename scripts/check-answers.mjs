@@ -19,7 +19,7 @@ if (existsSync(`${root}dist`)) {
   const files = walk(`${root}dist`);
   for (const f of files) if (/SOLUCIONES|answers\.local/i.test(f)) { fail++; console.error(`✗ fichero de soluciones en dist: ${f}`); }
   // Respuestas que no deben aparecer en claro (las del tráfico/hashes forman parte del reto y se excluyen).
-  const inBundle = new Set(['e1-hashes', 'e6-paquetes']);
+  const inBundle = new Set(['e1-hashes', 'e6-paquetes', 'm6', 'm8']);
   const text = files.filter((f) => /\.(js|html|css|json)$/.test(f)).map((f) => readFileSync(f, 'utf8').toLowerCase()).join('\n');
   for (const [id, { accept }] of Object.entries(answers)) {
     if (inBundle.has(id)) continue;

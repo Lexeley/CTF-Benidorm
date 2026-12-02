@@ -41,3 +41,18 @@ export function avatar(name: string, size = 40): HTMLElement {
   return h('span', { class: 'avatar', 'aria-hidden': 'true', style: `width:${size}px;height:${size}px;background:hsl(${hue} 45% 35%)` },
     name.replace(/[^A-Za-zÁÉÍÓÚÑ]/g, '').slice(0, 2).toUpperCase() || '?');
 }
+
+/** Terminal simulada: exec recibe la línea y devuelve la salida ('\f' limpia la pantalla). */
+export function terminal(prompt: string, exec: (line: string) => string, intro = 'Escribe help para ver los comandos.'): HTMLElement {
+  const out = h('pre', { class: 'term-out', role: 'log', 'aria-live': 'polite' }, `${intro}\n`);
+  const input = h('input', { type: 'text', class: 'term-in', 'aria-label': 'Comando', autocomplete: 'off', autocapitalize: 'off', spellcheck: 'false' }) as HTMLInputElement;
+  const form = h('form', { class: 'term-line', onsubmit: (e: Event) => {
+    e.preventDefault();
+    const res = exec(input.value);
+    if (res === '\f') out.textContent = '';
+    else out.textContent += `${prompt} ${input.value}\n${res ? `${res}\n` : ''}`;
+    input.value = '';
+    out.scrollTop = out.scrollHeight;
+  } }, h('span', { 'aria-hidden': 'true' }, prompt), input);
+  return h('div', { class: 'term' }, out, form);
+}

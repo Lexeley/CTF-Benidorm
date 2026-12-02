@@ -1,5 +1,6 @@
 import type { Challenge } from '../../core/types';
 import { h } from '../../ui/dom';
+import { terminal } from '../../ui/sim';
 
 // Huellas SHA-256 (formato de wpa_supplicant: minúsculas, sin dos puntos).
 // La falsa comparte los 8 primeros y los 8 últimos caracteres con la buena: quien compara a medias, cae.
@@ -75,21 +76,6 @@ wlan0: CTRL-EVENT-EAP-PEER-CERT depth=0 subject='/C=ES/O=IES Rio Claro/CN=radius
   }
 }
 
-function terminal(): HTMLElement {
-  const st = { mon: false };
-  const out = h('pre', { class: 'term-out', role: 'log', 'aria-live': 'polite' }, 'Escribe help para ver los comandos.\n');
-  const input = h('input', { type: 'text', class: 'term-in', 'aria-label': 'Comando', autocomplete: 'off', autocapitalize: 'off', spellcheck: 'false' }) as HTMLInputElement;
-  const form = h('form', { class: 'term-line', onsubmit: (e: Event) => {
-    e.preventDefault();
-    const res = run(input.value, st);
-    if (res === '\f') out.textContent = '';
-    else out.textContent += `laura@kali:~$ ${input.value}\n${res ? `${res}\n` : ''}`;
-    input.value = '';
-    out.scrollTop = out.scrollHeight;
-  } }, h('span', { 'aria-hidden': 'true' }, 'laura@kali:~$'), input);
-  return h('div', { class: 'term' }, out, form);
-}
-
 export const m4: Challenge = {
   id: 'm4',
   title: 'La wifi gemela',
@@ -100,12 +86,13 @@ export const m4: Challenge = {
     'Tienes un portátil con Kali Linux y una antena USB (terminal simulada). ¿Cuál es el BSSID del punto de acceso falso?',
   ],
   render(el) {
+    const st = { mon: false };
     el.append(
       h('div', { class: 'card' },
         h('b', {}, 'Tablón del instituto'),
         h('p', {}, `Wifi del alumnado: ${ALU} (WPA2-Enterprise, PEAP, entra con tu usuario del aula virtual). Hay varias antenas por el edificio. Antes de aceptar el certificado del servidor, comprueba que su huella SHA-256 es:`),
         h('p', { class: 'mono', style: 'word-break:break-all;font-size:.85rem' }, GOOD.toUpperCase().match(/../g)!.join(':'))),
-      terminal());
+      terminal('laura@kali:~$', (line) => run(line, st)));
   },
   hints: [
     'Empieza por iwconfig. Para escanear, la tarjeta tiene que estar en modo monitor; después prueba a conectarte a cada antena de la wifi del alumnado y mira su certificado.',

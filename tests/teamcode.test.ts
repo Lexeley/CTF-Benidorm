@@ -10,6 +10,7 @@ describe('código de equipo', () => {
     expect(code).toMatch(/^[0-9A-HJKMNP-TV-Z]{4}-[0-9A-HJKMNP-TV-Z]{4}$/);
     expect(decodeTeam(code, n)).toEqual(team);
     expect(decodeTeam(encodeTeam({ m: 'escritorio', p: 0, k: 0, h: 0, t: 0 }), 'A')).toEqual({ n: 'A', m: 'escritorio', p: 0, k: 0, h: 0, t: 0 });
+    expect(decodeTeam(encodeTeam({ m: 'movil', p: 2200, k: 9, h: 18, t: 2100 }), 'B')).toEqual({ n: 'B', m: 'movil', p: 2200, k: 9, h: 18, t: 2100 });
   });
 
   it('tolera minúsculas, sin guion, espacios y O/I/L', () => {
@@ -27,7 +28,7 @@ describe('código de equipo', () => {
       if (ch === code[i]) continue;
       try { decodeTeam(code.slice(0, i) + ch + code.slice(i + 1), n); missed++; } catch { /* bien */ }
     }
-    expect(missed).toBeLessThanOrEqual(1); // 248 erratas posibles; 13 bits de checksum
+    expect(missed).toBeLessThanOrEqual(1); // 248 erratas posibles; 11 bits de checksum
   });
 
   it('rechaza basura y nombre vacío', () => {

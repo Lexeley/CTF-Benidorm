@@ -15,7 +15,7 @@ app.append(
       h('p', { class: 'muted' }, 'Contraseñas, phishing, metadatos, cifrado y tráfico de red. 7 retos.')),
     h('a', { class: 'card mode-card', href: 'movil/' },
             h('h2', {}, 'El móvil de Laura'),
-      h('p', { class: 'muted' }, 'Permisos, apps falsas, SMS, wifi trampa, ubicación y rastreadores. 7 retos.'))),
+      h('p', { class: 'muted' }, 'Permisos, APK falso, SMS, wifi gemela, ubicación, SIM swapping y stalkerware. 9 retos.'))),
   h('h2', {}, 'Cómo se juega'),
   h('ul', {},
     h('li', {}, 'Equipos de 3-4. Poned un nombre y pulsad «Empezar»: tenéis 35 minutos.'),
