@@ -6,19 +6,17 @@ import { terminal } from '../../ui/sim';
 // La falsa comparte los 8 primeros y los 8 últimos caracteres con la buena: quien compara a medias, cae.
 const GOOD = '8994754723b9e056682a4c622ecfaeff1d8d6c0d931e98e4458d5ab300f621cd';
 const FAKE = '89947547fc6d6b4674c2fdcc48ce01b43a3b7c03763c0c3355de009900f621cd';
-const CA = '5f2b5603c25c28c58b57571a20026a9b655d07ffdff4ffd4a456395d8a0f0d16';
-const FAKE_CA = '2fe1ac4010bca8782b1b871f3296a43dbc0b177d438f3ff8093559444a33a7f0';
 const ALU = 'IES_Rio_Claro_Alumnos';
 
-interface Ap { bssid: string; pwr: number; ch: number; enc: string; cipher: string; auth: string; essid: string; cert?: [string, string] }
+interface Ap { bssid: string; pwr: number; ch: number; enc: string; cipher: string; auth: string; essid: string; cert?: string }
 const APS: Ap[] = [
-  { bssid: '3C:84:6A:11:20:0F', pwr: -41, ch: 11, enc: 'WPA2', cipher: 'CCMP', auth: 'MGT', essid: ALU, cert: [FAKE_CA, FAKE] },
-  { bssid: '3C:84:6A:11:20:05', pwr: -58, ch: 36, enc: 'WPA2', cipher: 'CCMP', auth: 'MGT', essid: ALU, cert: [CA, GOOD] },
+  { bssid: '3C:84:6A:11:20:0F', pwr: -41, ch: 11, enc: 'WPA2', cipher: 'CCMP', auth: 'MGT', essid: ALU, cert: FAKE },
+  { bssid: '3C:84:6A:11:20:05', pwr: -58, ch: 36, enc: 'WPA2', cipher: 'CCMP', auth: 'MGT', essid: ALU, cert: GOOD },
   { bssid: '3C:84:6A:11:20:09', pwr: -66, ch: 1, enc: 'OPN', cipher: '', auth: '', essid: 'IES_Rio_Claro_Invitados' },
   { bssid: 'F4:6B:8C:21:8A:21', pwr: -70, ch: 44, enc: 'WPA3', cipher: 'CCMP', auth: 'SAE', essid: 'MOVISTAR_8A21' },
-  { bssid: '3C:84:6A:11:20:01', pwr: -71, ch: 6, enc: 'WPA2', cipher: 'CCMP', auth: 'MGT', essid: ALU, cert: [CA, GOOD] },
-  { bssid: '3C:84:6A:11:20:0D', pwr: -77, ch: 44, enc: 'WPA2', cipher: 'CCMP', auth: 'MGT', essid: ALU, cert: [CA, GOOD] },
-  { bssid: '3C:84:6A:11:20:11', pwr: -80, ch: 1, enc: 'WPA2', cipher: 'CCMP', auth: 'MGT', essid: ALU, cert: [CA, GOOD] },
+  { bssid: '3C:84:6A:11:20:01', pwr: -71, ch: 6, enc: 'WPA2', cipher: 'CCMP', auth: 'MGT', essid: ALU, cert: GOOD },
+  { bssid: '3C:84:6A:11:20:0D', pwr: -77, ch: 44, enc: 'WPA2', cipher: 'CCMP', auth: 'MGT', essid: ALU, cert: GOOD },
+  { bssid: '3C:84:6A:11:20:11', pwr: -80, ch: 1, enc: 'WPA2', cipher: 'CCMP', auth: 'MGT', essid: ALU, cert: GOOD },
   { bssid: '7A:10:EE:32:9B:40', pwr: -83, ch: 6, enc: 'WPA2', cipher: 'CCMP', auth: 'PSK', essid: ALU },
 ];
 
@@ -68,8 +66,7 @@ phy0    wlan0       rt2800usb   Ralink Technology, Corp. RT5370
       return `${head}
 wlan0: CTRL-EVENT-EAP-STARTED EAP authentication started
 wlan0: CTRL-EVENT-EAP-METHOD EAP vendor 0 method 25 (PEAP) selected
-wlan0: CTRL-EVENT-EAP-PEER-CERT depth=1 subject='/C=ES/O=FNMT-RCM/OU=AC FNMT-RCM' hash=${a.cert[0]}
-wlan0: CTRL-EVENT-EAP-PEER-CERT depth=0 subject='/C=ES/O=IES Rio Claro/CN=radius.iesrioclaro.es' hash=${a.cert[1]}
+wlan0: CTRL-EVENT-EAP-PEER-CERT depth=0 subject='/C=ES/O=IES Rio Claro/CN=radius.iesrioclaro.es' hash=${a.cert}
 -- conexión cortada antes de enviar usuario y contraseña --`;
     }
     default: return `${cmd}: orden no encontrada (escribe help)`;
