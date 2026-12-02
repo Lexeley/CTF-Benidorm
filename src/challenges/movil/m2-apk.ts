@@ -99,7 +99,7 @@ public class Util {
 export const m2: Challenge = {
   id: 'm2',
   title: 'Dentro del APK',
-  difficulty: 'medio',
+  difficulty: 'dificil',
   category: 'Reversing',
   story: [
     'Un amigo le pasa a Laura por Telegram «BrawlStars_T59.apk»: «la temporada nueva antes que nadie y con gemas gratis». Laura no lo instala y te lo pasa a ti.',
