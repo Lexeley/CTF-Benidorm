@@ -6,7 +6,7 @@ Web 100 % estática (sin backend, sin base de datos, sin cookies, sin analytics,
 |---|---|
 | `/` | Portada con selector de modo |
 | `/escritorio/` | «El portátil de Laura»: 7 retos (hashes, OSINT, phishing, metadatos, cifrado, paquetes, auditoría) |
-| `/movil/` | «El móvil de Laura»: 7 retos (permisos, tienda falsa, smishing, wifi gemela, robo, ubicación, rastreador) |
+| `/movil/` | «El móvil de Laura»: 7 retos (permisos, APK falso, smishing, wifi gemela, robo, ubicación, manchas en la pantalla) |
 | `/profe/` | Marcador: pegar/escanear códigos de equipo y ranking proyectable |
 
 Cada modo incluye la pestaña **Kit** con todas las herramientas (Base64/Hex/URL/invertir, César/ROT, Vigenère, hashes MD5/SHA-1/SHA-256, buscador de hash con sal opcional contra una wordlist de 5.000 contraseñas, visor EXIF con mapa esquemático y tabla de coordenadas de lugares conocidos, inspector de URL y visor de paquetes).

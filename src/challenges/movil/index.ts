@@ -1,6 +1,6 @@
 import type { Challenge } from '../../core/types';
 import { m1 } from './m1-permisos';
-import { m2 } from './m2-tienda';
+import { m2 } from './m2-apk';
 import { m3 } from './m3-smishing';
 import { m4 } from './m4-wifi';
 import { m5 } from './m5-robo';
