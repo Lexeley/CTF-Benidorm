@@ -17,7 +17,7 @@ const apps: [string, string, string, number[]][] = [
 export const m1: Challenge = {
   id: 'm1',
   title: 'Permisos sospechosos',
-  difficulty: 'medio',
+  difficulty: 'facil',
   category: 'Android',
   story: [
     'Estos son los permisos sensibles que Laura ha concedido. Varias apps tienen permisos peligrosos y aun así son legítimas.',
