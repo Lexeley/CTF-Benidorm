@@ -248,3 +248,7 @@ tr.sel.ws td, tr.sel td { background: #1f6feb !important; color: #fff !important
 .chat-preview { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; font-size: .82rem; }
 .chat-flag { color: #ff8a80; font-weight: 700; font-size: .8rem; flex: none; }
 .bubble.flag { outline: 2px solid #ff5252; }
+.term { background: #0c0c0c; border: 1px solid #333; font: .78rem/1.35 Consolas, var(--mono); }
+.term-out { max-height: 420px; overflow: auto; margin: 0; border: 0; background: none; color: #d0d0d0; white-space: pre; word-break: normal; font: inherit; }
+.term-line { display: flex; gap: .5rem; align-items: center; padding: .4rem .75rem; border-top: 1px solid #222; color: #6c6; }
+.term-in { flex: 1; min-width: 0; background: none; border: 0; color: #eee; font: inherit; outline: none; }
