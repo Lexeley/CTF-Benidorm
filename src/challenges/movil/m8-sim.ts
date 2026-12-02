@@ -103,7 +103,7 @@ export function sh(input: string): string {
 export const m8: Challenge = {
   id: 'm8',
   title: 'Sesión fantasma',
-  difficulty: 'dificil',
+  difficulty: 'medio',
   category: 'Forense',
   story: [
     'El 15 de diciembre por la mañana Laura se queda sin cobertura y no puede entrar en su cuenta de Google: alguien ha cambiado la contraseña. Ha pedido sus registros a Google y a su operadora para recuperarla y denunciarlo.',
