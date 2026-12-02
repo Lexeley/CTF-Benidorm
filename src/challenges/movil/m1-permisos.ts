@@ -26,7 +26,7 @@ export const m1: Challenge = {
   render(el) {
     el.append(phone('17:03', 'Ajustes > Aplicaciones', ...apps.map(([name, origin, desc, perms]) =>
       h('details', { style: 'border-bottom:1px solid #222;padding:.35rem 0' },
-        h('summary', {}, h('span', { style: 'display:inline-flex;gap:.6rem;align-items:center;vertical-align:middle' }, avatar(name, 34),
+        h('summary', {}, h('span', { style: 'display:inline-flex;gap:.6rem;align-items:center;vertical-align:middle;max-width:calc(100% - 1.5em)' }, avatar(name, 34),
           h('span', {}, h('b', {}, name), h('br'), h('span', { class: 'muted', style: 'font-size:.78rem' }, `${desc} · ${origin}`)))),
         ...COLS.map((c, i) => h('div', { class: 'set-item' }, h('span', {}, c), perms[i] ? h('span', { class: 'on' }, 'Permitido') : h('span', { class: 'off' }, 'No permitido')))))));
     el.append(h('p', { class: 'muted' }, 'Toca cada app para ver sus permisos.'));
