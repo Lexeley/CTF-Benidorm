@@ -26,7 +26,7 @@ export const m5: Challenge = {
     'Tras un robo llegan SMS falsos para que el dueño meta su contraseña y el ladrón pueda desbloquear el móvil. Y si lo quitas de tu cuenta, el bloqueo de activación desaparece y el ladrón lo puede reactivar.',
     'Primero, lo que solo funciona mientras el móvil está encendido y localizable; borrar en remoto impide seguir localizándolo, así que va casi al final. Antes de cortar la SIM, protege el correo.',
   ],
-  answerHelp: 'Las 6 letras de los pasos correctos, en orden (ej.: ABCDEF).',
+  answerHelp: 'Las 6 letras de los pasos correctos, en orden (ej.: ABCDEF). Los urgentes tienen que ir primero, en su orden; los demás, como veas.',
   lesson: 'Bloquear y localizar es lo urgente (el ladrón suele apagarlo pronto). Después, protege tu correo (es la llave de todas tus cuentas) y la SIM (para que no reciban tus códigos por SMS). Borrar es el último recurso porque impide seguir localizándolo. Nunca lo quites de tu cuenta (se pierde el bloqueo de activación) y desconfía de los SMS de «hemos localizado tu móvil».',
   tip: 'Activa hoy «Encontrar mi dispositivo», un bloqueo de pantalla con PIN y apunta el IMEI (*#06#) en un lugar seguro.',
 };
