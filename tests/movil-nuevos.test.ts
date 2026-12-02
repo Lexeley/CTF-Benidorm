@@ -20,3 +20,11 @@ test('m9: la app espía y su conexión en /proc/net/tcp', () => {
   expect(adb('adb shell dumpsys package com.android.systemsync.service')).toMatch('userId=10247');
   expect(adb('adb   shell cat /proc/net/tcp')).toMatch('397100CB:20FB 01 00000000:00000000 00:00000000 00000000 10247');
 });
+
+test('m9: ayudas para no perderse', () => {
+  expect(adb('adb shell ls')).toMatch('proc');
+  expect(adb('adb shell ls /proc')).toMatch('net');
+  expect(adb('adb shell ls package:com.android.systemsync.service')).toMatch('dumpsys package');
+  expect(adb('adb shell dumpsys package package:com.android.systemsync.service')).toMatch('userId=10247');
+  expect(adb('sudo adb shell ls')).toMatch('No hace falta sudo');
+});

@@ -45,13 +45,16 @@ export function adb(input: string): string {
   adb shell dumpsys package <paquete>
   adb shell dumpsys device_policy          (apps con permisos de administrador)
   adb shell dumpsys accessibility
-  adb shell ls <carpeta>
+  adb shell ls <carpeta>                   (ej.: adb shell ls /)
   adb shell cat <fichero>
-  clear`;
+  clear
+
+Android es Linux: lo que pasa en el sistema (procesos, red…) se puede leer como ficheros dentro de /proc.`;
   if (c === 'clear') return '\f';
   if (c === 'adb devices') return 'List of devices attached\nR58W21ABCDE\tdevice';
+  if (c.startsWith('sudo')) return 'No hace falta sudo: escribe directamente adb shell <comando>.';
   if (!c.startsWith('adb shell ')) return c.startsWith('adb') ? 'Uso: adb shell <comando> (escribe help)' : `${c.split(' ')[0]}: orden no encontrada (escribe help)`;
-  const s = c.slice(10);
+  const s = c.slice(10).replace(/package:/g, ''); // por si copian la línea de pm list packages
   if (s === 'pm list packages -3') return PKGS.map((p) => `package:${p.name}`).join('\n');
   if (s === 'pm list packages') return [...SYSTEM, ...PKGS.map((p) => p.name)].sort().map((n) => `package:${n}`).join('\n');
   if (s.startsWith('dumpsys package ')) return dumpsys(s.slice(16));
@@ -61,7 +64,11 @@ export function adb(input: string): string {
   if (s === 'cat /proc/net/tcp') return TCP.join('\n');
   if (s === 'cat /proc/net/tcp6') return TCP[0];
   if (s === 'cat /proc/net/udp' || s === 'cat /proc/net/udp6') return '  sl  local_address rem_address   st tx_queue rx_queue tr tm->when retrnsmt   uid  timeout inode';
-  if (s.startsWith('ls ')) return s === 'ls /' || s === 'ls /proc' ? 'acct  data  proc  sdcard  system  vendor' : `ls: ${s.slice(3)}: Permission denied`;
+  if (s === 'ls' || s === 'ls /') return 'acct  data  proc  sdcard  system  vendor';
+  if (s === 'ls /proc') return '1  412  1288  cpuinfo  meminfo  net  self  uptime  version';
+  if (s.startsWith('ls ')) return /^ls [a-z]+\.[a-z.]+$/.test(s)
+    ? `ls: ${s.slice(3)}: No such file or directory (para ver una app usa adb shell dumpsys package <paquete>)`
+    : `ls: ${s.slice(3)}: Permission denied`;
   if (s.startsWith('cat ')) return `cat: ${s.slice(4)}: Permission denied`;
   return `/system/bin/sh: ${s.split(' ')[0]}: inaccessible or not found`;
 }
