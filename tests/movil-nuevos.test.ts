@@ -22,8 +22,6 @@ test('m9: la app espía y su conexión en netstat', () => {
 });
 
 test('m9: ayudas para no perderse', () => {
-  expect(shell('ls')).toMatch('proc');
-  expect(shell('ls package:com.android.systemsync.service')).toMatch('dumpsys package');
   expect(shell('dumpsys package package:com.android.systemsync.service')).toMatch('userId=10247');
-  expect(shell('sudo ls')).toMatch('rooteado');
+  expect(shell('sudo netstat')).toMatch('rooteado');
 });

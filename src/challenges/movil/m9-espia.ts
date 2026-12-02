@@ -46,8 +46,6 @@ export function shell(input: string): string {
   dumpsys device_policy          (apps con permisos de administrador)
   dumpsys accessibility
   netstat                        conexiones de red abiertas (y el uid de la app de cada una)
-  ls <carpeta>                   (ej.: ls /)
-  cat <fichero>
   clear`;
   if (c === 'clear') return '\f';
   if (c.startsWith('sudo') || c === 'su') return 'su: permiso denegado (el móvil no está rooteado; no hace falta para este reto).';
@@ -58,12 +56,6 @@ export function shell(input: string): string {
   if (s === 'dumpsys device_policy') return 'Device Policy Manager:\n  Enabled Device Admins (User 0):\n    com.android.systemsync.service/.r.AdminReceiver:\n      uid=10247\n      policies: force-lock wipe-data disable-camera';
   if (s === 'dumpsys accessibility') return 'ACCESSIBILITY MANAGER:\n  Enabled services: {com.x8bit.bitwarden/com.x8bit.bitwarden.Accessibility.AccessibilityService}';
   if (/^netstat( -[a-z]+)?$/.test(s)) return NETSTAT.join('\n');
-  if (s === 'ls' || s === 'ls /') return 'acct  data  proc  sdcard  system  vendor';
-  if (s === 'ls /proc') return '1  412  1288  cpuinfo  meminfo  net  self  uptime  version';
-  if (s.startsWith('ls ')) return /^ls [a-z]+\.[a-z.]+$/.test(s)
-    ? `ls: ${s.slice(3)}: No such file or directory (para ver una app usa dumpsys package <paquete>)`
-    : `ls: ${s.slice(3)}: Permission denied`;
-  if (s.startsWith('cat ')) return `cat: ${s.slice(4)}: Permission denied`;
   return `/system/bin/sh: ${s.split(' ')[0]}: inaccessible or not found (escribe help)`;
 }
 
