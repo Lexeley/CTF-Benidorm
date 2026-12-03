@@ -9,4 +9,4 @@ import { m7 } from './m7-manchas';
 import { m8 } from './m8-sim';
 import { m9 } from './m9-espia';
 
-export const movil: Challenge[] = [m1, m3, m5, m6, m7, m8, m4, m9, m2];
+export const movil: Challenge[] = [m1, m3, m5, m7, m8, m6, m4, m9, m2];

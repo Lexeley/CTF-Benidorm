@@ -4,7 +4,7 @@ import { orderList } from '../widgets';
 export const m5: Challenge = {
   id: 'm5',
   title: '¡Me han robado el móvil!',
-  difficulty: 'dificil',
+  difficulty: 'medio',
   category: 'Respuesta a incidentes',
   story: [
     'A Laura le han quitado el móvil en el metro. Está nerviosa y su amiga le presta el suyo.',
