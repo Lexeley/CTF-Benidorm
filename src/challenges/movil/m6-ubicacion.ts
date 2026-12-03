@@ -89,10 +89,17 @@ function snoop(): HTMLElement {
         h('p', { class: 'muted', style: 'font-size:.8rem' }, 'Nunca mostramos tu ubicación exacta, solo la distancia.'))),
     h('div', { class: 'card stack' },
       h('h3', {}, 'Ubicación simulada (opciones de desarrollador)'),
-      h('p', { class: 'muted' }, 'Toca el mapa o escribe las coordenadas en metros. Cada punto dibuja la distancia que da la app.'),
+      h('p', {}, 'Cómo se usa:'),
+      h('ol', { style: 'margin-top:0' },
+        h('li', {}, 'Toca un punto del mapa (o escribe x e y en metros y pulsa «Simular aquí»). Tu GPS falso se pone ahí: sale un punto azul numerado.'),
+        h('li', {}, 'La app te dice a qué distancia está Laura desde ese punto (lista de abajo) y se dibuja un anillo azul con esa distancia: Laura está en algún sitio de ese anillo.'),
+        h('li', {}, 'Si sale «a menos de 1 km» no se dibuja anillo: estás demasiado cerca para que sirva. Aléjate.'),
+        h('li', {}, 'Repite desde otros sitios lejanos. Donde se cruzan los anillos, está Laura: escribe el nombre de ese sitio del mapa como respuesta.')),
+      h('p', { class: 'muted' }, `Ojo: tras ${MAX_MOVES} cambios seguidos la app te frena ${WAIT_S} s. «Limpiar el mapa» borra los anillos, pero no quita la espera.`),
       svg,
       h('form', { class: 'row', onsubmit: (e: Event) => { e.preventDefault(); spoof(); } },
-        h('label', {}, 'x ', xi), h('label', {}, 'y ', yi), h('button', { type: 'submit' }, 'Simular aquí')),
+        h('label', {}, 'x ', xi), h('label', {}, 'y ', yi), h('button', { type: 'submit' }, 'Simular aquí'),
+        h('button', { type: 'button', onclick: () => { marks.replaceChildren(); log.replaceChildren(); n = 0; } }, 'Limpiar el mapa')),
       status, log));
 }
 
