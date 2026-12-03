@@ -8,4 +8,4 @@ import { e6 } from './e6-paquetes';
 import { e7 } from './e7-auditoria';
 import { e8 } from './e8-camara';
 
-export const escritorio: Challenge[] = [e1, e4, e2, e3, e5, e6, e8, e7];
+export const escritorio: Challenge[] = [e1, e4, e2, e3, e7, e5, e6, e8];
