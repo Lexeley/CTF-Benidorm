@@ -12,7 +12,7 @@ app.append(
   h('div', { class: 'grid' },
     h('a', { class: 'card mode-card', href: 'escritorio/' },
             h('h2', {}, 'El portátil de Laura'),
-      h('p', { class: 'muted' }, 'Contraseñas, phishing, metadatos, cifrado y tráfico de red. 7 retos.')),
+      h('p', { class: 'muted' }, 'Contraseñas, phishing, metadatos, cifrado, tráfico de red y cámaras ocultas. 8 retos.')),
     h('a', { class: 'card mode-card', href: 'movil/' },
             h('h2', {}, 'El móvil de Laura'),
       h('p', { class: 'muted' }, 'Permisos, APK falso, SMS, wifi gemela, ubicación, SIM swapping y stalkerware. 9 retos.'))),

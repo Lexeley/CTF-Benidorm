@@ -126,6 +126,29 @@ function urlTool() {
   return [h('p', { class: 'muted' }, 'Solo analiza el texto: no abre la web.'), ...field('URL', input), out];
 }
 
+// Mini base de datos OUI (los 3 primeros bytes de la MAC = fabricante). Fabricantes inventados para el reto e8.
+export const OUI: Record<string, string> = {
+  '18E829': 'NetRouter Systems (routers y puntos de acceso)',
+  'F09FC2': 'Portátiles Orión (tarjetas wifi de portátil)',
+  'D43A2C': 'Nubia Mobile Tech (móviles Android)',
+  '5CAF06': 'Electrónica Lumen (teles y altavoces inteligentes)',
+  '68572D': 'HogarSmart IoT (enchufes y bombillas wifi)',
+  '7CDB52': 'Shenzhen Ojovigía Security Vision Co. (cámaras IP de vigilancia)',
+  '3C846A': 'RedPunto Networks (antenas wifi profesionales)',
+};
+export const ouiVendor = (mac: string) => OUI[mac.toUpperCase().replace(/[^0-9A-F]/g, '').slice(0, 6)];
+
+function ouiTool() {
+  const input = h('input', { autocomplete: 'off', spellcheck: 'false', autocapitalize: 'off', placeholder: 'AA:BB:CC:DD:EE:FF' }) as HTMLInputElement;
+  const out = h('p', { class: 'feedback', role: 'status' });
+  input.addEventListener('input', () => {
+    const hex = input.value.toUpperCase().replace(/[^0-9A-F]/g, '');
+    out.className = 'feedback';
+    out.textContent = hex.length < 6 ? '' : (ouiVendor(hex) ? `${hex.slice(0, 2)}:${hex.slice(2, 4)}:${hex.slice(4, 6)} → ${ouiVendor(hex)}` : 'Fabricante desconocido en esta lista.');
+  });
+  return [h('p', { class: 'muted' }, 'Las 3 primeras parejas de una MAC (el OUI) dicen quién fabricó la tarjeta de red. El nombre del aparato lo pone cualquiera; esto no.'), ...field('MAC', input), out];
+}
+
 function packetTool() {
   const box = h('div', {}, h('p', { class: 'muted' }, 'Cargando captura…'));
   loadCapture().then((c) => box.replaceChildren(packetViewer(c)));
@@ -141,6 +164,7 @@ const TOOLS: [string, string, () => Node[]][] = [
   ['crack', 'buscador de hash (wordlist)', crackTool],
   ['exif', 'visor exif', () => []],
   ['url', 'inspector de url', urlTool],
+  ['oui', 'fabricante de una MAC', ouiTool],
   ['packets', 'visor de paquetes', packetTool],
 ];
 

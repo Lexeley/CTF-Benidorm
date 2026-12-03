@@ -5,6 +5,7 @@ import { confirmDialog, fmtTime, h } from './ui/dom';
 
 document.body.classList.add('wide');
 const app = document.getElementById('app')!;
+const TOTAL = { escritorio: 8, movil: 9 } as const; // ponytail: a mano para no cargar los retos aquí; si añades uno, súmalo
 const MODE_LABEL = { escritorio: 'portátil', movil: 'móvil' } as const;
 
 const paste = h('textarea', { id: 'codes', rows: 4, spellcheck: 'false', placeholder: '4F7K-2XQ9 Los Cortafuegos\n(un equipo por línea: código y nombre)' }) as HTMLTextAreaElement;
@@ -42,7 +43,7 @@ async function render() {
         h('tbody', {}, ...all.map((t: TeamData, i) => h('tr', {},
           h('td', {}, String(i + 1)),
           h('td', {}, t.n), h('td', {}, MODE_LABEL[t.m]),
-          h('td', {}, h('strong', {}, String(t.p))), h('td', {}, `${t.k}/7`), h('td', {}, String(t.h)),
+          h('td', {}, h('strong', {}, String(t.p))), h('td', {}, `${t.k}/${TOTAL[t.m]}`), h('td', {}, String(t.h)),
           h('td', {}, t.k ? fmtTime(t.t) : '—'),
           h('td', {}, h('button', { 'aria-label': `Quitar ${t.n}`, onclick: async () => {
             if (await confirmDialog(`¿Quitar a «${t.n}» del marcador?`, 'Quitar')) { await scoreSync.remove(t.n, t.m); await render(); }

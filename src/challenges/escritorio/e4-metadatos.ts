@@ -9,7 +9,7 @@ const bubble = (text: string | Node, t: string, me = false) => h('div', { class:
 export const e4: Challenge = {
   id: 'e4',
   title: 'La foto del atardecer',
-  difficulty: 'medio',
+  difficulty: 'facil',
   category: 'Forense',
   story: [
     'Laura pasa el puente en Benidorm, en el apartamento de sus tíos. Capturas de su WhatsApp del sábado 3 de octubre: por la noche mandó una foto al grupo de clase «como documento, para que no pierda calidad».',

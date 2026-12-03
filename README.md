@@ -5,7 +5,7 @@ Web 100 % estática (sin backend, sin base de datos, sin cookies, sin analytics,
 | Ruta | Qué es |
 |---|---|
 | `/` | Portada con selector de modo |
-| `/escritorio/` | «El portátil de Laura»: 7 retos (hashes, OSINT, phishing, metadatos, cifrado, paquetes, auditoría) |
+| `/escritorio/` | «El portátil de Laura»: 8 retos (hashes, OSINT, phishing, metadatos, cifrado, paquetes, cámara oculta, auditoría) |
 | `/movil/` | «El móvil de Laura»: 9 retos (permisos, APK falso, smishing, wifi gemela, robo, trilateración, manchas en la pantalla, SIM swapping, stalkerware) |
 | `/profe/` | Marcador: pegar/escanear códigos de equipo y ranking proyectable |
 

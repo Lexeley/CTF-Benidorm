@@ -1,4 +1,4 @@
-import { describe, expect, it } from 'vitest';
+import { describe, expect, it, test } from 'vitest';
 import { b64decode, b64encode, caesar, vigenere, hashType, hexDecode, hexEncode, inspectUrl, toDms, urlDecode } from '../src/kit/codec';
 
 describe('Kit', () => {
@@ -32,4 +32,13 @@ describe('Kit', () => {
   it('coordenadas en GMS', () => {
     expect(toDms(40.424, 'N', 'S')).toBe(`40° 25' 26.4" N`);
   });
+});
+
+test('e8: la cámara se delata por fabricante y puertos', async () => {
+  const { ouiVendor } = await import('../src/kit/index');
+  const { DEVICES, scan } = await import('../src/challenges/escritorio/e8-camara');
+  const cam = DEVICES.find((d) => d.ip === '192.168.1.37')!;
+  expect(ouiVendor(cam.mac)).toMatch('cámaras');
+  expect(scan(cam)).toMatch('554/tcp');
+  expect(DEVICES.filter((d) => /cámara/.test(ouiVendor(d.mac) ?? '')).length).toBe(1);
 });
