@@ -18,7 +18,7 @@ app.append(
       h('p', { class: 'muted' }, 'Permisos, APK falso, SMS, wifi gemela, ubicación, SIM swapping y stalkerware. 9 retos.'))),
   h('h2', {}, 'Cómo se juega'),
   h('ul', {},
-    h('li', {}, 'Equipos de 3-4. Poned un nombre y pulsad «Empezar»: tenéis 35 minutos.'),
+    h('li', {}, 'Equipos de 1-3 personas. Poned un nombre y pulsad «Empezar»: tenéis 35 minutos.'),
     h('li', {}, 'Cada reto da 100, 200 o 300 puntos. Las pistas restan puntos.'),
     h('li', {}, 'En la pestaña «Kit» tenéis todas las herramientas. No hace falta instalar nada ni salir de esta web.')),
   h('p', { class: 'muted' }, 'Laura y su entorno son ficticios. Las marcas reales aparecen solo como ejemplo educativo: ningún mensaje ni web de aquí es suyo. No se envía ningún dato a ningún sitio; el progreso se guarda solo en este navegador.'),

@@ -20,10 +20,10 @@ async function addCodes(text: string) {
   const lines = text.split('\n').map((l) => l.trim()).filter(Boolean);
   const ok: string[] = [], bad: string[] = [];
   for (const l of lines) {
-    const m = l.match(/^([0-9a-z]{4}[\s-]?[0-9a-z]{4})\s+(.+)$/i);
+    const m = l.match(/^([0-9a-z]{4}[\s-]?[0-9a-z]{4})(?:\s+(.+))?$/i);
     try {
-      if (!m) throw new Error('Formato: CÓDIGO Nombre (p. ej. 4F7K-2XQ9 Los Cortafuegos)');
-      const t = decodeTeam(m[1], m[2]); await scoreSync.publish(t); ok.push(t.n);
+      if (!m) throw new Error('Formato: CÓDIGO y, opcional, el nombre (p. ej. 4F7K-2XQ9 Los Cortafuegos)');
+      const t = decodeTeam(m[1], m[2] ?? `Equipo ${m[1].toUpperCase()}`); await scoreSync.publish(t); ok.push(t.n);
     } catch (e) { bad.push(`«${l}»: ${(e as Error).message}`); }
   }
   msg.className = `feedback ${bad.length ? 'err' : 'ok'}`;
