@@ -72,7 +72,7 @@ function lockScreen(onUnlock: (pin: string) => void): HTMLElement {
 export const m7: Challenge = {
   id: 'm7',
   title: 'Manchas en la pantalla',
-  difficulty: 'medio',
+  difficulty: 'facil',
   category: 'Físico',
   story: [
     'Laura se ha dejado el móvil en la mesa de la cafetería mientras pedía. Es de noche y la pantalla tiene brillos: a contraluz se ven marcas de grasa de sus dedos en cuatro teclas.',

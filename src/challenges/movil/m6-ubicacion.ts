@@ -106,7 +106,7 @@ function snoop(): HTMLElement {
 export const m6: Challenge = {
   id: 'm6',
   title: 'A 1,3 km de ti',
-  difficulty: 'dificil',
+  difficulty: 'medio',
   category: 'OSINT',
   story: [
     'Laura usa SquadNear, una app para encontrar gente cerca con quien jugar. La app presume de que nunca enseña tu ubicación, solo a qué distancia estás.',
